@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lacak Status Cucian — Laundry xArvynn</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-link" aria-label="Beranda Laundry xArvynn">
+        <div class="brand-logo-wrap">
+          <img src="logo.jpg" alt="Logo Laundry xArvynn">
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">Laundry xArvynn</span>
+          <span class="brand-tagline">Kiloan, Express &amp; Satuan</span>
+        </div>
+      </a>
+
+      <button type="button" class="nav-toggle" id="navToggle" aria-label="Buka menu navigasi" aria-expanded="false">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <nav class="main-nav" id="mainNav" aria-label="Navigasi utama">
+        <a href="index.html" class="nav-link">Beranda</a>
+        <a href="booking.html" class="nav-link">Pesan Layanan</a>
+        <a href="tracking.html" class="nav-link active">Lacak Status</a>
+        <a href="kelola.html" class="nav-link">Kelola Pesanan</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-banner">
+      <div class="container">
+        <h1>Pemantauan Status Pengerjaan Cucian</h1>
+        <p>Masukkan kode resi atau nomor WhatsApp Anda untuk memantau tahap pencucian, berat aktual, dan rincian biaya terbaru.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <article class="card mb-20">
+          <form id="trackingSearchForm" class="form-grid" novalidate>
+            <div class="form-group">
+              <label for="trackingQuery" class="form-label">Kode Resi atau Nomor WhatsApp <span class="required-mark">*</span></label>
+              <input type="text" id="trackingQuery" class="form-control" placeholder="Contoh: ARV-2026-1001 atau 081234567890">
+              <span class="form-error" id="errorTrackingQuery"></span>
+            </div>
+            <div class="form-group" style="justify-content: flex-end;">
+              <label class="form-label" style="visibility: hidden;">Cari</label>
+              <button type="submit" class="btn btn-primary">Lacak Status Sekarang</button>
+            </div>
+          </form>
+        </article>
+
+        <div id="trackingResultSection" class="hidden mb-20">
+          <article class="card">
+            <div class="section-header" style="margin-bottom: 12px;">
+              <div>
+                <span class="service-category" id="trackReceiptBadge">ARV-2026-XXXX</span>
+                <h2 id="trackCustomerName" style="margin-top: 4px;">Nama Pelanggan</h2>
+                <p class="text-muted" id="trackOrderDate">Tanggal Masuk</p>
+              </div>
+              <div>
+                <span class="badge badge-info" id="trackCurrentStatusBadge">Status</span>
+              </div>
+            </div>
+
+            <div class="stepper" id="trackingStepper" aria-label="Tahapan pengerjaan cucian">
+              <!-- Diisi dinamis oleh tracking.js -->
+            </div>
+
+            <div class="grid-2 mt-20">
+              <div class="receipt-box">
+                <h3 class="mb-12">Detail Cucian &amp; Penimbangan</h3>
+                <div class="receipt-line">
+                  <span>Jenis Layanan</span>
+                  <strong id="trackServiceName">-</strong>
+                </div>
+                <div class="receipt-line">
+                  <span>Metode Serah Terima</span>
+                  <span id="trackPickupMethod">-</span>
+                </div>
+                <div class="receipt-line">
+                  <span>Berat Estimasi Awal</span>
+                  <span id="trackEstWeight">-</span>
+                </div>
+                <div class="receipt-line">
+                  <span>Berat Aktual (Terverifikasi)</span>
+                  <strong id="trackActualWeight">-</strong>
+                </div>
+                <div class="receipt-line">
+                  <span>Catatan Pelanggan</span>
+                  <span id="trackNotes">-</span>
+                </div>
+              </div>
+
+              <div class="receipt-box">
+                <h3 class="mb-12">Rincian Biaya</h3>
+                <div class="receipt-line">
+                  <span>Subtotal Layanan</span>
+                  <span id="trackSubtotal">Rp 0</span>
+                </div>
+                <div class="receipt-line">
+                  <span>Layanan Tambahan</span>
+                  <span id="trackAddonFee">Rp 0</span>
+                </div>
+                <div class="receipt-line">
+                  <span>Biaya Antar-Jemput</span>
+                  <span id="trackDeliveryFee">Rp 0</span>
+                </div>
+                <div class="receipt-line">
+                  <span>Diskon Kuantitas</span>
+                  <span id="trackDiscount">Rp 0</span>
+                </div>
+                <div class="receipt-divider"></div>
+                <div class="receipt-line" style="font-size: 1.08rem;">
+                  <strong>Total Biaya</strong>
+                  <strong id="trackTotalCost" style="color: var(--brand-primary);">Rp 0</strong>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <article class="card">
+          <div class="section-header" style="margin-bottom: 16px;">
+            <div>
+              <h2 class="section-title" style="font-size: 1.25rem;">Daftar Pesanan Terbaru</h2>
+              <p class="section-subtitle">Klik salah satu pesanan di bawah ini untuk melihat detail progresnya secara cepat.</p>
+            </div>
+          </div>
+
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Kode Resi</th>
+                  <th>Pelanggan</th>
+                  <th>Layanan</th>
+                  <th>Berat</th>
+                  <th>Total Biaya</th>
+                  <th>Status</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="recentOrdersBody">
+                <!-- Diisi dinamis oleh tracking.js -->
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3 class="footer-title">Laundry xArvynn</h3>
+          <p>Solusi laundry kiloan, express, dan perawatan satuan dengan sistem pemesanan digital dan pelacakan status pengerjaan yang transparan.</p>
+        </div>
+        <div>
+          <h3 class="footer-title">Navigasi Halaman</h3>
+          <ul class="footer-links">
+            <li><a href="index.html">Beranda &amp; Katalog</a></li>
+            <li><a href="booking.html">Pesan Layanan</a></li>
+            <li><a href="tracking.html">Lacak Status Cucian</a></li>
+            <li><a href="kelola.html">Kelola Pesanan (Admin)</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-title">Jam Operasional</h3>
+          <ul class="footer-links">
+            <li>Senin - Sabtu: 07.00 - 21.00 WIB</li>
+            <li>Minggu: 08.00 - 18.00 WIB</li>
+            <li>Kontak: 0812-3456-7890</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; <span id="currentYear"></span> Laundry xArvynn. Seluruh hak cipta dilindungi.</span>
+        <span>Aplikasi Pengelolaan Bisnis Laundry</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="data.js"></script>
+  <script src="main.js"></script>
+  <script src="tracking.js"></script>
+</body>
+</html>

@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Laundry xArvynn — Layanan Laundry Kiloan &amp; Pemesanan Online</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-link" aria-label="Beranda Laundry xArvynn">
+        <div class="brand-logo-wrap">
+          <img src="logo.jpg" alt="Logo Laundry xArvynn">
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">Laundry xArvynn</span>
+          <span class="brand-tagline">Kiloan, Express &amp; Satuan</span>
+        </div>
+      </a>
+
+      <button type="button" class="nav-toggle" id="navToggle" aria-label="Buka menu navigasi" aria-expanded="false">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <nav class="main-nav" id="mainNav" aria-label="Navigasi utama">
+        <a href="index.html" class="nav-link active">Beranda</a>
+        <a href="booking.html" class="nav-link">Pesan Layanan</a>
+        <a href="tracking.html" class="nav-link">Lacak Status</a>
+        <a href="kelola.html" class="nav-link">Kelola Pesanan</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div>
+          <span class="hero-badge">Sistem Pemesanan &amp; Pengelolaan Laundry Digital</span>
+          <h1 class="hero-title">Cucikan Pakaian Lebih Rapi, Terukur, dan Mudah Dipantau.</h1>
+          <p class="hero-subtitle">
+            Laundry xArvynn menyediakan layanan laundry kiloan, express, dan perawatan satuan dengan pencatatan berat transparan, estimasi biaya otomatis, serta pelacakan status pengerjaan secara real-time.
+          </p>
+          <div class="hero-actions">
+            <a href="booking.html" class="btn btn-primary">Pesan Layanan Sekarang</a>
+            <a href="tracking.html" class="btn btn-outline-light">Cek Status Cucian</a>
+          </div>
+          <div class="hero-metrics">
+            <div class="metric-item">
+              <strong>6 Jam</strong>
+              <span>Layanan Express Tersedia</span>
+            </div>
+            <div class="metric-item">
+              <strong>100%</strong>
+              <span>Timbangan Digital Transparan</span>
+            </div>
+            <div class="metric-item">
+              <strong>7 Tahap</strong>
+              <span>Pemantauan Proses Cucian</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-photo-main">
+            <img src="interior-1.jpg" alt="Deretan mesin cuci dan pengering modern Laundry xArvynn">
+          </div>
+          <div class="hero-photo-secondary">
+            <img src="interior-2.jpg" alt="Area tunggu nyaman dan bersih di Laundry xArvynn">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="layanan">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Daftar Layanan &amp; Tarif</h2>
+            <p class="section-subtitle">Pilih paket pencucian sesuai kebutuhan harian maupun perawatan khusus Anda.</p>
+          </div>
+          <div class="filter-bar" role="group" aria-label="Filter kategori layanan">
+            <button type="button" class="filter-btn active" data-category="Semua">Semua</button>
+            <button type="button" class="filter-btn" data-category="Kiloan">Kiloan</button>
+            <button type="button" class="filter-btn" data-category="Express">Express</button>
+            <button type="button" class="filter-btn" data-category="Satuan">Satuan</button>
+          </div>
+        </div>
+
+        <div class="grid-3" id="servicesGrid">
+          <!-- Diisi dinamis oleh home.js -->
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-muted" id="kalkulator">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Kalkulator Estimasi Biaya Cepat</h2>
+            <p class="section-subtitle">Hitung perkiraan total biaya berdasarkan jenis layanan, berat cucian, dan layanan tambahan.</p>
+          </div>
+        </div>
+
+        <div class="split-layout">
+          <article class="card">
+            <form id="quickCalcForm" class="form-grid" novalidate>
+              <div class="form-group">
+                <label for="calcService" class="form-label">Pilih Jenis Layanan</label>
+                <select id="calcService" class="form-control"></select>
+              </div>
+
+              <div class="form-group">
+                <label for="calcWeight" class="form-label">Perkiraan Berat / Jumlah (<span id="calcUnitLabel">kg</span>)</label>
+                <input type="number" id="calcWeight" class="form-control" min="1" max="100" step="0.5" value="3">
+                <span class="form-hint">Diskon 5% otomatis untuk pemesanan minimal 10 kg/pcs.</span>
+              </div>
+
+              <div class="form-group full-width">
+                <span class="form-label">Layanan Tambahan (Opsional)</span>
+                <div class="checkbox-list" id="calcAddons">
+                  <!-- Diisi dinamis oleh home.js -->
+                </div>
+              </div>
+            </form>
+          </article>
+
+          <aside class="summary-box">
+            <h3>Ringkasan Estimasi Biaya</h3>
+            <div class="summary-row">
+              <span>Layanan Terpilih</span>
+              <strong id="calcSummaryService">-</strong>
+            </div>
+            <div class="summary-row">
+              <span>Subtotal Layanan</span>
+              <span id="calcSummaryBase">Rp 0</span>
+            </div>
+            <div class="summary-row">
+              <span>Biaya Tambahan</span>
+              <span id="calcSummaryAddon">Rp 0</span>
+            </div>
+            <div class="summary-row discount hidden" id="calcDiscountRow">
+              <span>Diskon Kuantitas (5%)</span>
+              <span id="calcSummaryDiscount">- Rp 0</span>
+            </div>
+            <div class="summary-row">
+              <span>Estimasi Waktu Pengerjaan</span>
+              <span id="calcSummaryDuration">-</span>
+            </div>
+            <div class="summary-total">
+              <span>Total Estimasi</span>
+              <span class="amount" id="calcSummaryTotal">Rp 0</span>
+            </div>
+            <a href="booking.html" id="calcProceedBtn" class="btn btn-primary mt-20" style="width: 100%;">
+              Lanjutkan ke Pemesanan
+            </a>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Alur Kerja Laundry xArvynn</h2>
+            <p class="section-subtitle">Empat langkah terstruktur dari pemesanan hingga pakaian siap digunakan kembali.</p>
+          </div>
+        </div>
+
+        <div class="grid-4">
+          <article class="card workflow-card">
+            <span class="workflow-num">01</span>
+            <h3>Pemesanan Layanan</h3>
+            <p class="text-muted">Pelanggan mengisi formulir pemesanan layanan, memilih metode antar-jemput atau datang langsung, serta mendapatkan kode resi.</p>
+          </article>
+          <article class="card workflow-card">
+            <span class="workflow-num">02</span>
+            <h3>Penimbangan Aktual</h3>
+            <p class="text-muted">Petugas mencatat berat cucian aktual dengan timbangan digital agar perhitungan biaya akhir akurat dan transparan.</p>
+          </article>
+          <article class="card workflow-card">
+            <span class="workflow-num">03</span>
+            <h3>Proses Terpantau</h3>
+            <p class="text-muted">Setiap tahap mulai dari pencucian, pengeringan, hingga penyetrikaan dapat dipantau secara langsung di halaman Lacak Status.</p>
+          </article>
+          <article class="card workflow-card">
+            <span class="workflow-num">04</span>
+            <h3>Siap Diambil / Diantar</h3>
+            <p class="text-muted">Setelah selesai dikemas rapi, pelanggan dapat mengambil cucian di outlet atau menerima pengantaran sesuai jadwal.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3 class="footer-title">Laundry xArvynn</h3>
+          <p>Solusi laundry kiloan, express, dan perawatan satuan dengan sistem pemesanan digital dan pelacakan status pengerjaan yang transparan.</p>
+        </div>
+        <div>
+          <h3 class="footer-title">Navigasi Halaman</h3>
+          <ul class="footer-links">
+            <li><a href="index.html">Beranda &amp; Katalog</a></li>
+            <li><a href="booking.html">Pesan Layanan</a></li>
+            <li><a href="tracking.html">Lacak Status Cucian</a></li>
+            <li><a href="kelola.html">Kelola Pesanan (Admin)</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-title">Jam Operasional</h3>
+          <ul class="footer-links">
+            <li>Senin - Sabtu: 07.00 - 21.00 WIB</li>
+            <li>Minggu: 08.00 - 18.00 WIB</li>
+            <li>Kontak: 0812-3456-7890</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; <span id="currentYear"></span> Laundry xArvynn. Seluruh hak cipta dilindungi.</span>
+        <span>Aplikasi Pengelolaan Bisnis Laundry</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="data.js"></script>
+  <script src="main.js"></script>
+  <script src="home.js"></script>
+</body>
+</html>

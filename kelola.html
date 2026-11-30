@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kelola Pesanan — Laundry xArvynn</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-link" aria-label="Beranda Laundry xArvynn">
+        <div class="brand-logo-wrap">
+          <img src="logo.jpg" alt="Logo Laundry xArvynn">
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">Laundry xArvynn</span>
+          <span class="brand-tagline">Kiloan, Express &amp; Satuan</span>
+        </div>
+      </a>
+
+      <button type="button" class="nav-toggle" id="navToggle" aria-label="Buka menu navigasi" aria-expanded="false">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <nav class="main-nav" id="mainNav" aria-label="Navigasi utama">
+        <a href="index.html" class="nav-link">Beranda</a>
+        <a href="booking.html" class="nav-link">Pesan Layanan</a>
+        <a href="tracking.html" class="nav-link">Lacak Status</a>
+        <a href="kelola.html" class="nav-link active">Kelola Pesanan</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-banner no-print">
+      <div class="container">
+        <h1>Panel Pengelolaan &amp; Penimbangan Laundry</h1>
+        <p>Catat berat cucian aktual setelah penimbangan, perbarui status pengerjaan, dan pantau ringkasan pendapatan bisnis.</p>
+      </div>
+    </section>
+
+    <section class="section no-print">
+      <div class="container">
+        <div class="grid-4 mb-20">
+          <article class="stat-card">
+            <div class="stat-label">Total Pesanan</div>
+            <div class="stat-value" id="statTotalOrders">0</div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-label">Sedang Diproses</div>
+            <div class="stat-value" id="statActiveOrders">0</div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-label">Siap Diambil / Selesai</div>
+            <div class="stat-value" id="statCompletedOrders">0</div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-label">Total Estimasi Omzet</div>
+            <div class="stat-value" id="statTotalRevenue" style="color: var(--brand-primary);">Rp 0</div>
+          </article>
+        </div>
+
+        <article class="card mb-20">
+          <div class="section-header" style="margin-bottom: 16px;">
+            <div class="filter-bar" id="statusFilterBar" role="group" aria-label="Filter status pesanan">
+              <button type="button" class="filter-btn active" data-status="Semua">Semua</button>
+              <button type="button" class="filter-btn" data-status="Diterima">Diterima</button>
+              <button type="button" class="filter-btn" data-status="Ditimbang">Ditimbang</button>
+              <button type="button" class="filter-btn" data-status="Dicuci">Dicuci</button>
+              <button type="button" class="filter-btn" data-status="Dikeringkan">Dikeringkan</button>
+              <button type="button" class="filter-btn" data-status="Disetrika">Disetrika</button>
+              <button type="button" class="filter-btn" data-status="Siap Diambil">Siap Diambil</button>
+              <button type="button" class="filter-btn" data-status="Selesai">Selesai</button>
+            </div>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+              <input type="search" id="adminSearchInput" class="form-control" style="width: 240px;" placeholder="Cari resi atau nama...">
+              <button type="button" id="resetDemoBtn" class="btn btn-secondary btn-sm">Reset Data Demo</button>
+            </div>
+          </div>
+
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Kode Resi</th>
+                  <th>Pelanggan</th>
+                  <th>Layanan</th>
+                  <th>Berat (kg/pcs)</th>
+                  <th>Total Biaya</th>
+                  <th>Status Pengerjaan</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="adminOrdersBody">
+                <!-- Diisi dinamis oleh kelola.js -->
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal Edit Berat Aktual -->
+  <div class="modal-backdrop no-print" id="weightModal" role="dialog" aria-modal="true" aria-labelledby="weightModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="weightModalTitle">Pencatatan Berat Cucian Aktual</h3>
+        <button type="button" class="modal-close" id="closeWeightModal" aria-label="Tutup modal">X</button>
+      </div>
+      <form id="weightUpdateForm" novalidate>
+        <input type="hidden" id="editOrderCode">
+        <p class="mb-12 text-muted" id="editOrderInfo"></p>
+
+        <div class="form-group mb-12">
+          <label for="actualWeightInput" class="form-label">Berat / Jumlah Aktual (<span id="editUnitLabel">kg</span>) <span class="required-mark">*</span></label>
+          <input type="number" id="actualWeightInput" class="form-control" min="0.5" max="100" step="0.1">
+          <span class="form-error" id="errorActualWeight"></span>
+        </div>
+
+        <div class="receipt-box mb-20">
+          <div class="receipt-line">
+            <span>Perhitungan Biaya Baru</span>
+            <strong id="previewUpdatedCost" style="color: var(--brand-primary);">Rp 0</strong>
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 10px; justify-content: flex-end;">
+          <button type="button" class="btn btn-secondary" id="cancelWeightModal">Batal</button>
+          <button type="submit" class="btn btn-primary">Simpan Berat &amp; Perbarui Biaya</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Struk Pesanan -->
+  <div class="modal-backdrop" id="receiptModal" role="dialog" aria-modal="true" aria-labelledby="receiptModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header no-print">
+        <h3 id="receiptModalTitle">Struk Transaksi Laundry xArvynn</h3>
+        <button type="button" class="modal-close" id="closeReceiptModal" aria-label="Tutup struk">X</button>
+      </div>
+      <div id="receiptModalBody"></div>
+      <div class="mt-20 no-print" style="display: flex; gap: 10px; justify-content: flex-end;">
+        <button type="button" class="btn btn-secondary" id="closeReceiptBtn">Tutup</button>
+        <button type="button" class="btn btn-primary" id="printReceiptBtn">Cetak Struk</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer no-print">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3 class="footer-title">Laundry xArvynn</h3>
+          <p>Solusi laundry kiloan, express, dan perawatan satuan dengan sistem pemesanan digital dan pelacakan status pengerjaan yang transparan.</p>
+        </div>
+        <div>
+          <h3 class="footer-title">Navigasi Halaman</h3>
+          <ul class="footer-links">
+            <li><a href="index.html">Beranda &amp; Katalog</a></li>
+            <li><a href="booking.html">Pesan Layanan</a></li>
+            <li><a href="tracking.html">Lacak Status Cucian</a></li>
+            <li><a href="kelola.html">Kelola Pesanan (Admin)</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-title">Jam Operasional</h3>
+          <ul class="footer-links">
+            <li>Senin - Sabtu: 07.00 - 21.00 WIB</li>
+            <li>Minggu: 08.00 - 18.00 WIB</li>
+            <li>Kontak: 0812-3456-7890</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; <span id="currentYear"></span> Laundry xArvynn. Seluruh hak cipta dilindungi.</span>
+        <span>Aplikasi Pengelolaan Bisnis Laundry</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast-container no-print" id="toastContainer" aria-live="polite"></div>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="data.js"></script>
+  <script src="main.js"></script>
+  <script src="kelola.js"></script>
+</body>
+</html>

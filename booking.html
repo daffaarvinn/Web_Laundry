@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pesan Layanan — Laundry xArvynn</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-link" aria-label="Beranda Laundry xArvynn">
+        <div class="brand-logo-wrap">
+          <img src="logo.jpg" alt="Logo Laundry xArvynn">
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">Laundry xArvynn</span>
+          <span class="brand-tagline">Kiloan, Express &amp; Satuan</span>
+        </div>
+      </a>
+
+      <button type="button" class="nav-toggle" id="navToggle" aria-label="Buka menu navigasi" aria-expanded="false">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <nav class="main-nav" id="mainNav" aria-label="Navigasi utama">
+        <a href="index.html" class="nav-link">Beranda</a>
+        <a href="booking.html" class="nav-link active">Pesan Layanan</a>
+        <a href="tracking.html" class="nav-link">Lacak Status</a>
+        <a href="kelola.html" class="nav-link">Kelola Pesanan</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-banner">
+      <div class="container">
+        <h1>Formulir Pemesanan Layanan Laundry</h1>
+        <p>Lengkapi data pelanggan, jenis layanan, dan perkiraan berat cucian untuk mendapatkan kode resi dan estimasi biaya otomatis.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container split-layout">
+        <article class="card">
+          <h2 class="mb-12">Data Pemesanan &amp; Cucian</h2>
+          <form id="bookingForm" class="form-grid" novalidate>
+            <div class="form-group">
+              <label for="customerName" class="form-label">Nama Lengkap <span class="required-mark">*</span></label>
+              <input type="text" id="customerName" name="customerName" class="form-control" placeholder="Contoh: Raka Pratama">
+              <span class="form-error" id="errorCustomerName"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="customerPhone" class="form-label">Nomor WhatsApp / HP <span class="required-mark">*</span></label>
+              <input type="tel" id="customerPhone" name="customerPhone" class="form-control" placeholder="Contoh: 081234567890">
+              <span class="form-error" id="errorCustomerPhone"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="bookingService" class="form-label">Jenis Layanan <span class="required-mark">*</span></label>
+              <select id="bookingService" name="bookingService" class="form-control"></select>
+              <span class="form-error" id="errorBookingService"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="bookingWeight" class="form-label">Perkiraan Berat / Jumlah (<span id="bookingUnitLabel">kg</span>) <span class="required-mark">*</span></label>
+              <input type="number" id="bookingWeight" name="bookingWeight" class="form-control" min="0.5" max="100" step="0.5" value="3">
+              <span class="form-error" id="errorBookingWeight"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="pickupMethod" class="form-label">Metode Serah Terima <span class="required-mark">*</span></label>
+              <select id="pickupMethod" name="pickupMethod" class="form-control">
+                <option value="Drop-off Outlet">Antar &amp; Ambil Sendiri di Outlet</option>
+                <option value="Antar-Jemput">Kurir Antar-Jemput (+Rp 8.000)</option>
+              </select>
+              <span class="form-error" id="errorPickupMethod"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="pickupDate" class="form-label">Tanggal Penjemputan / Masuk <span class="required-mark">*</span></label>
+              <input type="date" id="pickupDate" name="pickupDate" class="form-control">
+              <span class="form-error" id="errorPickupDate"></span>
+            </div>
+
+            <div class="form-group full-width hidden" id="addressGroup">
+              <label for="customerAddress" class="form-label">Alamat Penjemputan &amp; Pengantaran <span class="required-mark">*</span></label>
+              <textarea id="customerAddress" name="customerAddress" class="form-control" rows="2" placeholder="Masukkan alamat lengkap beserta patokan"></textarea>
+              <span class="form-error" id="errorCustomerAddress"></span>
+            </div>
+
+            <div class="form-group full-width">
+              <span class="form-label">Layanan Tambahan</span>
+              <div class="checkbox-list" id="bookingAddons">
+                <!-- Diisi dinamis oleh booking.js -->
+              </div>
+            </div>
+
+            <div class="form-group full-width">
+              <label for="orderNotes" class="form-label">Catatan Khusus (Opsional)</label>
+              <textarea id="orderNotes" name="orderNotes" class="form-control" rows="2" placeholder="Contoh: Pisahkan pakaian putih, jangan gunakan pemutih"></textarea>
+            </div>
+
+            <div class="form-group full-width">
+              <button type="submit" class="btn btn-primary">Buat Pesanan &amp; Dapatkan Kode Resi</button>
+            </div>
+          </form>
+        </article>
+
+        <aside class="sticky-summary">
+          <div class="summary-box">
+            <h3>Rincian Estimasi Biaya</h3>
+            <div class="summary-row">
+              <span>Layanan</span>
+              <strong id="summaryServiceName">-</strong>
+            </div>
+            <div class="summary-row">
+              <span>Tarif Satuan</span>
+              <span id="summaryUnitPrice">Rp 0</span>
+            </div>
+            <div class="summary-row">
+              <span>Berat / Kuantitas</span>
+              <span id="summaryWeight">0 kg</span>
+            </div>
+            <div class="summary-row">
+              <span>Subtotal Layanan</span>
+              <span id="summarySubtotal">Rp 0</span>
+            </div>
+            <div class="summary-row">
+              <span>Layanan Tambahan</span>
+              <span id="summaryAddonFee">Rp 0</span>
+            </div>
+            <div class="summary-row hidden" id="summaryDeliveryRow">
+              <span>Biaya Antar-Jemput</span>
+              <span id="summaryDeliveryFee">Rp 8.000</span>
+            </div>
+            <div class="summary-row discount hidden" id="summaryDiscountRow">
+              <span>Diskon Kuantitas (5%)</span>
+              <span id="summaryDiscount">- Rp 0</span>
+            </div>
+            <div class="summary-row">
+              <span>Estimasi Selesai</span>
+              <span id="summaryEstimate">-</span>
+            </div>
+            <div class="summary-total">
+              <span>Total Estimasi</span>
+              <span class="amount" id="summaryTotal">Rp 0</span>
+            </div>
+            <p class="form-hint mt-12" style="color: #94a3b8;">
+              Berat akhir akan diverifikasi ulang saat penimbangan di outlet.
+            </p>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal Konfirmasi Pesanan -->
+  <div class="modal-backdrop" id="bookingSuccessModal" role="dialog" aria-modal="true" aria-labelledby="modalSuccessTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="modalSuccessTitle">Pesanan Berhasil Dibuat</h3>
+        <button type="button" class="modal-close" id="closeSuccessModal" aria-label="Tutup modal">X</button>
+      </div>
+      <div id="modalSuccessContent"></div>
+      <div class="hero-actions mt-20" style="margin-bottom: 0;">
+        <a href="tracking.html" id="goToTrackingBtn" class="btn btn-primary">Lacak Pesanan Ini</a>
+        <button type="button" id="newBookingBtn" class="btn btn-secondary">Buat Pesanan Baru</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3 class="footer-title">Laundry xArvynn</h3>
+          <p>Solusi laundry kiloan, express, dan perawatan satuan dengan sistem pemesanan digital dan pelacakan status pengerjaan yang transparan.</p>
+        </div>
+        <div>
+          <h3 class="footer-title">Navigasi Halaman</h3>
+          <ul class="footer-links">
+            <li><a href="index.html">Beranda &amp; Katalog</a></li>
+            <li><a href="booking.html">Pesan Layanan</a></li>
+            <li><a href="tracking.html">Lacak Status Cucian</a></li>
+            <li><a href="kelola.html">Kelola Pesanan (Admin)</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-title">Jam Operasional</h3>
+          <ul class="footer-links">
+            <li>Senin - Sabtu: 07.00 - 21.00 WIB</li>
+            <li>Minggu: 08.00 - 18.00 WIB</li>
+            <li>Kontak: 0812-3456-7890</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; <span id="currentYear"></span> Laundry xArvynn. Seluruh hak cipta dilindungi.</span>
+        <span>Aplikasi Pengelolaan Bisnis Laundry</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="data.js"></script>
+  <script src="main.js"></script>
+  <script src="booking.js"></script>
+</body>
+</html>
